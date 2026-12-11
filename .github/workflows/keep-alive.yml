@@ -1,0 +1,25 @@
+name: Keep Alive
+
+on:
+    schedule:
+        - cron: "0 0 1 * *"
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+jobs:
+    keep-alive:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout keep-alive branch
+              uses: actions/checkout@v4
+              with:
+                  ref: keep-alive
+
+            - name: Create empty commit
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit --allow-empty -m "[skip ci] keep-alive"
+                  git push origin keep-alive
